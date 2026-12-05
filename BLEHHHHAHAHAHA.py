@@ -1,9 +1,9 @@
 import math
-I = 1056825.979 
-y_bar = 61.491 
+I = 1557586.651
+y_bar = 49.463
 h = 100
-Max_BM = 0
-Max_SHEER = 0
+Max_BM = 58952.5
+Max_SHEER = 250
 
 def flex_stress(I, y):
 
@@ -44,27 +44,28 @@ def FOS_web_shear_buckle(h, a, w, I, b_web, Q_mid):
     tau = ((5*math.pi**2*4000)/((12 * (1-0.2**2))))*((w/h)**2 + (w/a)**2)
     return tau/(shear_stress(I, b_web, Q_mid))
 
+
+print(flex_stress(I, 100-y_bar))
 print("max comp p")
-print(max_p_comp(I, (h-y_bar)))
+print(FOS_comp(I, (h-y_bar)))
 print("max tens p")
-print(max_p_tens(I, (y_bar)))
+print(FOS_tens(I, (y_bar)))
 print("max case 1 p")
-print(top_4_sides(60-1.27, 1.27*2, I, (h-y_bar)))
+print(MID_FLANGE_FOS_sides(60-1.27, 1.27*2, I, (h-y_bar)))
 
 print("max case 2 p")
-print(top_3_binded(20+0.5*1.27, 2*1.27, I, (h-y_bar)))
+print(SIDE_FLANGE_FOS_binded(20+0.5*1.27, 2*1.27, I, (h-y_bar)))
 
 print("max web buckle p")
 print(web_buckle(h - y_bar - 0.5*1.27, 1.27, I, h - y_bar - 0.5*1.27 ))
 
 
 print("max glue p at the top")
-print(glue_shear_p(I, 16, (100*2*1.27*(h-y_bar - 1*(1.27)))))
+print(glue_shear_p(I, 16, (2.54*100*(100-y_bar-1.27))))
 
 print("max glue p at the bottom")
-print(glue_shear_p(I, 3, (80*1.27*(y_bar - 0.5*(1.27)))))
+print(glue_shear_p(I, 16, (80*2.54*(y_bar - (1.27)))))
 
 print("max shear p")
-print(max_shear_p(I, 2*1.27, (80*(1.27)*(y_bar-0.5*(1.27))+2*(1.27*8)*(y_bar-1.5*1.27)+2*1.27*(y_bar-1.27)*(0.5*(y_bar)))))
+print(max_shear_FOS(I, 2*1.27, 16100))
 
-print(max_p_web_shear_buckle(96.19, 250, 1.27, I, 1.27*2, 80*(1.27)*(y_bar-0.5*(1.27))+2*(1.27*8)*(y_bar-1.5*1.27)+2*1.27*(y_bar)*(0.5*y_bar)))
